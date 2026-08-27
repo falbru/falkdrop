@@ -107,7 +107,7 @@ services:
     volumes:
       - keycloak_db_data:/var/lib/postgresql/data/
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${KC_DB_USERNAME} -d keycloak"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d keycloak"]
       interval: 5s
       timeout: 5s
       retries: 5
